@@ -1,0 +1,47 @@
+name: Orvik Desktop Windows Build
+
+on:
+  push:
+    paths:
+      - 'source-view/**'
+      - '.github/workflows/windows-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore
+        run: dotnet restore source-view/Orvik.sln
+
+      - name: Build
+        run: dotnet build source-view/Orvik.sln -c Release --no-restore
+
+      - name: Test
+        run: dotnet test source-view/tests/Orvik.Tests/Orvik.Tests.csproj -c Release --no-build
+
+      - name: Publish self-contained Windows x64 app
+        run: dotnet publish source-view/src/Orvik.Desktop/Orvik.Desktop.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o release/Orvik-Desktop
+
+      - name: Package
+        shell: pwsh
+        run: Compress-Archive -Path release/Orvik-Desktop/* -DestinationPath release/Orvik-Desktop-win-x64.zip
+
+      - name: Upload Windows app
+        uses: actions/upload-artifact@v4
+        with:
+          name: Orvik-Desktop-win-x64
+          path: release/Orvik-Desktop-win-x64.zip
+          if-no-files-found: error
+          retention-days: 30
