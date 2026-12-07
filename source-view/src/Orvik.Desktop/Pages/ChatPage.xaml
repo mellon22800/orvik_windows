@@ -53,7 +53,7 @@
                                     <TextBlock Text="{Binding Time}" FontSize="10" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
                                 </StackPanel>
                                 <TextBox Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
-                                         Background="Transparent" Padding="0" FontSize="13" LineHeight="21" Focusable="True"/>
+                                         Background="Transparent" Padding="0" FontSize="13" Focusable="True"/>
                                 <Button Content="Запомнить" Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
                                         Margin="-5,7,0,0" Click="Remember_Click"/>
                             </StackPanel>
