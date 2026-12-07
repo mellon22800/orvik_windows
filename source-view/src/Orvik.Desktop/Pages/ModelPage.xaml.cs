@@ -19,7 +19,8 @@ public partial class ModelPage : UserControl, IPage
         TempSlider.Value = s.Temperature;
         UiHelpers.FillInts(CtxBox, new[] { 1024, 2048, 4096, 8192 }, s.ContextSize);
         UiHelpers.FillInts(HistoryBox, new[] { 6, 10, 20, 40 }, s.MaxHistoryMessages);
-        UiHelpers.FillInts(KeepBox, new[] { 0, 1, 5, 15, 30 }, s.KeepAliveMinutes);
+        UiHelpers.FillInts(KeepBox, new[] { 0, 1, 5, 10, 15, 30 }, s.KeepAliveMinutes);
+        UiHelpers.FillInts(OutputBox, new[] { 256, 384, 512, 768, 1024 }, s.MaxOutputTokens);
         _loading = false;
         UpdateTempText();
         ShowCurrent();
@@ -103,6 +104,18 @@ public partial class ModelPage : UserControl, IPage
         SetConn($"Выбрана модель {row.Name}.", false);
     }
 
+    private void FastProfile_Click(object sender, RoutedEventArgs e)
+    {
+        _loading = true;
+        UiHelpers.FillInts(CtxBox, new[] { 1024, 2048, 4096, 8192 }, 2048);
+        UiHelpers.FillInts(HistoryBox, new[] { 6, 10, 20, 40 }, 6);
+        UiHelpers.FillInts(KeepBox, new[] { 0, 1, 5, 10, 15, 30 }, 10);
+        UiHelpers.FillInts(OutputBox, new[] { 256, 384, 512, 768, 1024 }, 384);
+        _loading = false;
+        SaveParams_Click(sender, e);
+        SetConn("Быстрый профиль включён: контекст 2048, история 6 сообщений, ответ до 384 токенов.", false);
+    }
+
     private void SaveParams_Click(object sender, RoutedEventArgs e)
     {
         if (_loading) return;
@@ -111,6 +124,7 @@ public partial class ModelPage : UserControl, IPage
         if (CtxBox.SelectedItem is int ctx) s.ContextSize = ctx;
         if (HistoryBox.SelectedItem is int h) s.MaxHistoryMessages = h;
         if (KeepBox.SelectedItem is int k) s.KeepAliveMinutes = k;
+        if (OutputBox.SelectedItem is int output) s.MaxOutputTokens = output;
         App.Engine.SaveSettings(s);
         SetConn("Параметры сохранены.", false);
     }
