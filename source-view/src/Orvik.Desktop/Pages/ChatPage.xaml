@@ -42,7 +42,7 @@
                 </Grid>
             </Border>
             <ScrollViewer x:Name="Scroll" Grid.Row="1" VerticalScrollBarVisibility="Auto" Background="{StaticResource BgBrush}">
-                <ItemsControl x:Name="MessageList" Margin="28,18">
+                <ItemsControl x:Name="MessageList" Margin="28,18" Background="Transparent" BorderThickness="0">
                     <ItemsControl.ItemTemplate><DataTemplate>
                         <Border x:Name="Bubble" Margin="0,7" Padding="17,13" CornerRadius="15" MaxWidth="760"
                                 HorizontalAlignment="Left" Background="{StaticResource BotBubbleBrush}"
@@ -53,7 +53,7 @@
                                     <TextBlock Text="{Binding Time}" FontSize="10" Margin="10,0,0,0" VerticalAlignment="Center" Foreground="{StaticResource MutedBrush}"/>
                                 </StackPanel>
                                 <TextBox Text="{Binding Text, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap" BorderThickness="0"
-                                         Background="Transparent" Padding="0" FontSize="13" Focusable="True"/>
+                                         Background="Transparent" Foreground="{StaticResource TextBrush}" Padding="0" FontSize="13" Focusable="True"/>
                                 <Button Content="Запомнить" Style="{StaticResource LinkButton}" HorizontalAlignment="Left"
                                         Margin="-5,7,0,0" Click="Remember_Click"/>
                             </StackPanel>
