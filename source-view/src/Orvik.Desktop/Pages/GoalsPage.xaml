@@ -1,0 +1,56 @@
+<UserControl x:Class="Orvik.Desktop.Pages.GoalsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{StaticResource TextBrush}">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BoolToVis"/>
+    </UserControl.Resources>
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <TextBlock Text="Цели" FontSize="20" FontWeight="SemiBold"/>
+
+        <StackPanel Grid.Row="1" Margin="0,14,0,0">
+            <TextBox x:Name="TitleBox"/>
+            <TextBlock Text="Название цели" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="2,3,0,8"/>
+            <TextBox x:Name="NotesBox" AcceptsReturn="True" TextWrapping="Wrap" Height="64" VerticalScrollBarVisibility="Auto"/>
+            <TextBlock Text="Заметки (необязательно). Активные цели передаются модели как контекст." FontSize="11"
+                       Foreground="{StaticResource MutedBrush}" Margin="2,3,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,12">
+            <Button Content="Добавить" Style="{StaticResource AccentButton}" Margin="0,0,8,0" Click="Add_Click"/>
+            <Button Content="Сохранить изменения" Margin="0,0,16,0" Click="SaveEdit_Click"/>
+            <CheckBox x:Name="ShowClosed" Content="Показывать выполненные и архив" VerticalAlignment="Center"
+                      Checked="Filter_Changed" Unchecked="Filter_Changed"/>
+        </StackPanel>
+
+        <ListBox x:Name="GoalList" Grid.Row="3" SelectionChanged="Goal_Changed">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel>
+                        <TextBlock Text="{Binding Title}" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock Text="{Binding Notes}" TextWrapping="Wrap" Foreground="{StaticResource MutedBrush}"
+                                   Visibility="{Binding HasNotes, Converter={StaticResource BoolToVis}}"/>
+                        <TextBlock Text="{Binding StatusText}" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <StackPanel Grid.Row="4" Margin="0,12,0,0">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="Выполнена" Margin="0,0,8,0" Click="Done_Click"/>
+                <Button Content="Вернуть в работу" Margin="0,0,8,0" Click="Reopen_Click"/>
+                <Button Content="В архив" Margin="0,0,8,0" Click="Archive_Click"/>
+                <Button Content="Удалить" Style="{StaticResource DangerButton}" Click="Delete_Click"/>
+            </StackPanel>
+            <TextBlock x:Name="StatusText" Margin="0,10,0,0" FontSize="12" Foreground="{StaticResource MutedBrush}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Orvik</AssemblyName>
+    <RootNamespace>Orvik.Desktop</RootNamespace>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Orvik.Core\Orvik.Core.csproj" />
+    <ProjectReference Include="..\Orvik.Data\Orvik.Data.csproj" />
+    <ProjectReference Include="..\Orvik.Llm.Ollama\Orvik.Llm.Ollama.csproj" />
+    <ProjectReference Include="..\Orvik.LocalApi\Orvik.LocalApi.csproj" />
+  </ItemGroup>
+</Project>
