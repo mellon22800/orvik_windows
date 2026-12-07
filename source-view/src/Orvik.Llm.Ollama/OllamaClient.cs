@@ -111,6 +111,7 @@ public sealed class OllamaClient : ILanguageModel, IDisposable
             model = request.Model,
             messages = request.Messages.Select(m => new { role = m.Role, content = m.Content }).ToArray(),
             stream = true,
+            think = false, // Не тратим лимит короткого ответа на отдельный thinking-поток (важно для Qwen 3.5).
             keep_alive = request.KeepAliveMinutes <= 0 ? (object)0 : $"{request.KeepAliveMinutes}m",
             options = new { temperature = request.Temperature, num_ctx = request.ContextSize, num_predict = request.MaxOutputTokens },
         });
