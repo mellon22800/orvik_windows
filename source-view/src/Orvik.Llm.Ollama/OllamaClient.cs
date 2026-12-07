@@ -112,7 +112,7 @@ public sealed class OllamaClient : ILanguageModel, IDisposable
             messages = request.Messages.Select(m => new { role = m.Role, content = m.Content }).ToArray(),
             stream = true,
             keep_alive = request.KeepAliveMinutes <= 0 ? (object)0 : $"{request.KeepAliveMinutes}m",
-            options = new { temperature = request.Temperature, num_ctx = request.ContextSize },
+            options = new { temperature = request.Temperature, num_ctx = request.ContextSize, num_predict = request.MaxOutputTokens },
         });
 
         using var req = new HttpRequestMessage(HttpMethod.Post, Url("/api/chat"))
