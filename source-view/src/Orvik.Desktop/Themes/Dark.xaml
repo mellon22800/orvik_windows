@@ -2,19 +2,19 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
     <!-- Палитра -->
-    <SolidColorBrush x:Key="BgBrush" Color="#14161A"/>
-    <SolidColorBrush x:Key="PanelBrush" Color="#1A1D23"/>
-    <SolidColorBrush x:Key="InputBrush" Color="#20242B"/>
-    <SolidColorBrush x:Key="LineBrush" Color="#2E333C"/>
-    <SolidColorBrush x:Key="TextBrush" Color="#E6E8EB"/>
-    <SolidColorBrush x:Key="MutedBrush" Color="#8B93A1"/>
-    <SolidColorBrush x:Key="AccentBrush" Color="#5B83F0"/>
+    <SolidColorBrush x:Key="BgBrush" Color="#090D19"/>
+    <SolidColorBrush x:Key="PanelBrush" Color="#151C2B"/>
+    <SolidColorBrush x:Key="InputBrush" Color="#202A3A"/>
+    <SolidColorBrush x:Key="LineBrush" Color="#29364A"/>
+    <SolidColorBrush x:Key="TextBrush" Color="#F4F0FA"/>
+    <SolidColorBrush x:Key="MutedBrush" Color="#9AA5B5"/>
+    <SolidColorBrush x:Key="AccentBrush" Color="#79D8F5"/>
     <SolidColorBrush x:Key="OkBrush" Color="#4CAF7A"/>
     <SolidColorBrush x:Key="DangerBrush" Color="#E5534B"/>
-    <SolidColorBrush x:Key="SelectedBrush" Color="#2A3040"/>
-    <SolidColorBrush x:Key="HoverBrush" Color="#232832"/>
-    <SolidColorBrush x:Key="UserBubbleBrush" Color="#27304A"/>
-    <SolidColorBrush x:Key="BotBubbleBrush" Color="#1F2329"/>
+    <SolidColorBrush x:Key="SelectedBrush" Color="#24364A"/>
+    <SolidColorBrush x:Key="HoverBrush" Color="#1C293B"/>
+    <SolidColorBrush x:Key="UserBubbleBrush" Color="#20394A"/>
+    <SolidColorBrush x:Key="BotBubbleBrush" Color="#182333"/>
     <SolidColorBrush x:Key="DangerBgBrush" Color="#3A2226"/>
 
     <!-- Кнопки -->
