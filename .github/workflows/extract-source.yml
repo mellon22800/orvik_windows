@@ -43,6 +43,7 @@ jobs:
           git add source-view/
           if ! git diff --cached --quiet; then
             git commit -m "Extract readable Orvik Desktop source"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
             git push
           fi
 
