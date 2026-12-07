@@ -45,3 +45,5 @@ jobs:
             git commit -m "Extract readable Orvik Desktop source"
             git push
           fi
+
+# Source extraction is intentionally non-destructive: the uploaded ZIP remains untouched.
