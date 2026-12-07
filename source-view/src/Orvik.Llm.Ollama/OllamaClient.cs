@@ -111,6 +111,9 @@ public sealed class OllamaClient : ILanguageModel, IDisposable
             model = request.Model,
             messages = request.Messages.Select(m => new { role = m.Role, content = m.Content }).ToArray(),
             stream = true,
+            // Qwen 3.5 may spend the entire output budget on reasoning and return empty content.
+            // Ollama expects think as a top-level /api/chat field, not inside options.
+            think = false,
             think = false, // Не тратим лимит короткого ответа на отдельный thinking-поток (важно для Qwen 3.5).
             keep_alive = request.KeepAliveMinutes <= 0 ? (object)0 : $"{request.KeepAliveMinutes}m",
             options = new { temperature = request.Temperature, num_ctx = request.ContextSize, num_predict = request.MaxOutputTokens },
