@@ -117,7 +117,9 @@ public sealed class AppSettings
     public int ContextSize { get; set; } = 4096;
     public int MaxHistoryMessages { get; set; } = 20;
     /// <summary>Сколько минут держать модель в памяти после ответа (0 — выгружать сразу).</summary>
-    public int KeepAliveMinutes { get; set; } = 5;
+    public int KeepAliveMinutes { get; set; } = 10;
+    /// <summary>Ограничение длины ответа: меньше токенов — обычно быстрее генерация.</summary>
+    public int MaxOutputTokens { get; set; } = 512;
     public int FontSize { get; set; } = 14;
     public bool BackupOnExit { get; set; } = true;
     public int BackupsToKeep { get; set; } = 5;
