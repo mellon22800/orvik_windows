@@ -9,7 +9,8 @@ public sealed record LlmRequest(
     IReadOnlyList<LlmMessage> Messages,
     double Temperature,
     int ContextSize,
-    int KeepAliveMinutes);
+    int KeepAliveMinutes,
+    int MaxOutputTokens);
 
 /// <summary>Языковая модель. Ядро знает только этот интерфейс, а не конкретный бэкенд.</summary>
 public interface ILanguageModel
