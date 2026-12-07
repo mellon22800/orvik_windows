@@ -100,6 +100,7 @@ public sealed class OrvikEngine
         s.ContextSize = Math.Clamp(s.ContextSize, 1024, 32768);
         s.MaxHistoryMessages = Math.Clamp(s.MaxHistoryMessages, 2, 100);
         s.KeepAliveMinutes = Math.Clamp(s.KeepAliveMinutes, 0, 120);
+        s.MaxOutputTokens = Math.Clamp(s.MaxOutputTokens, 128, 2048);
         s.FontSize = Math.Clamp(s.FontSize, 10, 24);
         s.BackupsToKeep = Math.Clamp(s.BackupsToKeep, 1, 50);
         s.LocalApiPort = Math.Clamp(s.LocalApiPort, 1024, 65535);
@@ -346,7 +347,7 @@ public sealed class OrvikEngine
         var system = PromptBuilder.BuildSystemPrompt(_persona.Get(), memories, goals, DateTime.Now);
         var history = _conversations.GetRecentMessages(conversationId, s.MaxHistoryMessages);
         var messages = PromptBuilder.BuildMessages(system, history, ctx);
-        return new LlmRequest(s.ModelName, messages, s.Temperature, ctx, s.KeepAliveMinutes);
+        return new LlmRequest(s.ModelName, messages, s.Temperature, ctx, s.KeepAliveMinutes, s.MaxOutputTokens);
     }
 
     private IReadOnlyList<Goal> SelectGoals(int contextSize)
