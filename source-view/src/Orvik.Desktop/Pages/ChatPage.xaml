@@ -16,7 +16,8 @@
                     <RowDefinition Height="Auto"/>
                 </Grid.RowDefinitions>
                 <Button x:Name="NewBtn" Style="{StaticResource AccentButton}" Content="＋  Новая беседа" Padding="10,9" Click="New_Click"/>
-                <ListBox x:Name="ConvList" Grid.Row="1" Margin="0,12" Background="Transparent" BorderThickness="0"
+                <ListBox x:Name="ConvList" Grid.Row="1" Margin="0,12" Background="{StaticResource PanelBrush}" BorderThickness="0" Foreground="{StaticResource TextBrush}"
+                         ScrollViewer.Background="{StaticResource PanelBrush}"
                          SelectionChanged="Conv_Changed">
                     <ListBox.ItemTemplate>
                         <DataTemplate>
