@@ -11,7 +11,7 @@
                 </StackPanel>
                 <Button x:Name="NewBtn" Grid.Row="1" Style="{StaticResource AccentButton}" Content="＋    Новая беседа" Padding="12,11" Click="New_Click"/>
                 <ListBox x:Name="ConvList" Grid.Row="2" Margin="0,14,0,12" Background="{StaticResource PanelBrush}"
-                         BorderThickness="0" Foreground="{StaticResource TextBrush}" ScrollViewer.Background="{StaticResource PanelBrush}"
+                         BorderThickness="0" Foreground="{StaticResource TextBrush}"
                          SelectionChanged="Conv_Changed">
                     <ListBox.ItemTemplate><DataTemplate><Border Padding="2,3"><StackPanel>
                         <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
