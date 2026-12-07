@@ -170,21 +170,61 @@ public partial class ChatPage : UserControl, IPage
         ScrollToEnd();
 
         _cts = new CancellationTokenSource();
-        bool first = true, finished = false;
-        var result = await App.Engine.SendAsync(convId, text, chunk =>
+
+        // Batch tiny Ollama chunks to avoid flooding the WPF dispatcher.
+        var pending = new System.Text.StringBuilder();
+        var response = new System.Text.StringBuilder();
+        var pendingLock = new object();
+        bool first = true;
+        var renderTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(50) };
+        renderTimer.Tick += (_, _) =>
         {
-            Dispatcher.BeginInvoke(new Action(() =>
+            string batch;
+            lock (pendingLock)
             {
-                if (finished) return;
-                bool nearBottom = Scroll.VerticalOffset >= Scroll.ScrollableHeight - 60;
+                if (pending.Length == 0) return;
+                batch = pending.ToString();
+                pending.Clear();
+            }
+
+            response.Append(batch);
+            if (first)
+            {
+                bot.Text = "";
+                first = false;
+                SetStatus("Генерация…");
+            }
+            bot.Text = response.ToString();
+            if (Scroll.VerticalOffset >= Scroll.ScrollableHeight - 60) ScrollToEnd();
+        };
+        renderTimer.Start();
+
+        ChatResult result;
+        try
+        {
+            result = await App.Engine.SendAsync(convId, text, chunk =>
+            {
+                lock (pendingLock) pending.Append(chunk);
+            }, _cts.Token);
+        }
+        finally
+        {
+            renderTimer.Stop();
+            string remaining;
+            lock (pendingLock)
+            {
+                remaining = pending.ToString();
+                pending.Clear();
+            }
+            if (remaining.Length > 0)
+            {
+                response.Append(remaining);
                 if (first) { bot.Text = ""; first = false; SetStatus("Генерация…"); }
-                bot.Text += chunk;
-                if (nearBottom) ScrollToEnd();
-            }));
-        }, _cts.Token);
-        finished = true;
-        _cts.Dispose();
-        _cts = null;
+                bot.Text = response.ToString();
+            }
+            _cts.Dispose();
+            _cts = null;
+        }
 
         SetBusy(false);
         ReloadConversations();
